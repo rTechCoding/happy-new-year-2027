@@ -34,7 +34,7 @@ function saveJSON(key, value) {
   }
 }
 
-/* Shared helper to render stylized New Year greeting card onto Canvas */
+/* Shared helper to render stylized New Year greeting card onto canvas */
 function drawGreetingCard(canvas, { sender, recipient, message, templateId, fontStyle = 'Cinzel', title = 'Happy New Year 2027!' }) {
   const ctx = canvas.getContext('2d');
   const w = canvas.width;

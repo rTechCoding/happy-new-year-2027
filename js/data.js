@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CURATED DATA FOR HAPPY NEW YEAR 2027 CELEBRATION 
+   CURATED DATA FOR HAPPY NEW YEAR 2027 CELEBRATION
    ========================================================================== */
 
 const HNY_DATA = {

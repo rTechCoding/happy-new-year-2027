@@ -2,7 +2,7 @@
    HAPPY NEW YEAR 2027 — MAIN APP CONTROLLER
    Handles Preloader, Navigation, Theme, Music Sync, Live Countdown,
    World Timezones, Midnight Finale, Quotes, Timeline, Gallery, Lightbox,
-   3D Card Tilt, Parallax, Scroll Reveals & Forms
+   3D Card Tilt, Parallax, Scroll Reveals & Forms 
    ========================================================================== */
 
 let heroFwEngine = null;

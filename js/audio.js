@@ -1,6 +1,6 @@
 /* ==========================================================================
    CELEBRATION AUDIO ENGINE (Pure Web Audio API — Zero External Dependencies)
-   Includes 3 melodic festive music tracks + synthesized SFX
+   Includes 3 Melodic festive music tracks + synthesized SFX
    ========================================================================== */
 
 const CelebrationAudio = (() => {

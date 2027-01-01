@@ -20,7 +20,7 @@ Welcome to an amazing New Year celebration experience! This project features a b
 - Google Fonts
 
 ### 🚀 Live Demo
-[View Happy New Year 2027](https://rtechcoding.github.io/)
+[[View Happy New Year 2027](https://github.com/rTechCoding/happy-new-year-2027)
 
 ### 👨‍💻 Developer
 **Rahat Ansari**

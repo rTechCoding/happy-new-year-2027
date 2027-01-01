@@ -1,7 +1,7 @@
 /* ==========================================================================
    CANVAS FIREWORKS, STARS & CONFETTI ENGINE
    Powers: Hero Ambient Fireworks, Interactive Fireworks Show, Midnight Finale,
-           and Global Confetti Cannon Bursts
+           and Global Confetti Cannon Bursts 
    ========================================================================== */
 
 class FireworksEngine {

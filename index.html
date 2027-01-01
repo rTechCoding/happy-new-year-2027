@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 — Interactive Celebration Experience</title>
+  <meta name="description" content="Celebrate Happy New Year 2027 with cinematic fireworks, live countdown, 10 interactive activities, wish card maker, lucky wheel, photo booth, music player, and global celebration wall." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Kaushan+Script&family=Lobster+Two:ital,wght@1,700&family=Montserrat:wght@800;900&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/activities.css" />
+</head>
+<body>
+  <!-- Ambient Background & Global Floating Particles / Confetti Canvas -->
+  <div class="page-backdrop" aria-hidden="true"></div>
+  <canvas id="globalParticles" aria-hidden="true"></canvas>
+
+  <!-- Animated Preloader -->
+  <div class="preloader" id="preloader" role="status" aria-label="Loading 2027 Celebration">
+    <div class="preloader-ring">
+      <div class="preloader-logo">2027</div>
+    </div>
+    <p class="preloader-text">Preparing Your Celebration</p>
+    <div class="preloader-bar"><span></span></div>
+  </div>
+
+  <!-- ======================================================================
+       STICKY NAVIGATION HEADER (Exact Match to Reference Design)
+       ====================================================================== -->
+  <header class="site-header" id="topHeader">
+    <div class="nav-inner">
+      <a href="#home" class="brand-logo" aria-label="2027 Home">
+        <svg class="brand-spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 1l1.8 7.2L21 10l-7.2 1.8L12 19l-1.8-7.2L3 10l7.2-1.8L12 1z"/>
+        </svg>
+        <span class="brand-year">2027</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link active">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg>
+            Home
+          </a></li>
+          <li><a href="#countdown" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            Countdown
+          </a></li>
+          <li><a href="#activities" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="10" rx="5"/><path d="M8 10v4m-2-2h4m5-1h.01M18 13h.01"/></svg>
+            Activities
+          </a></li>
+          <li><a href="#wishes" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.7-9.5-9A5.4 5.4 0 0112 6.6 5.4 5.4 0 0121.5 12c-2 4.3-9.5 9-9.5 9z"/></svg>
+            Wishes
+          </a></li>
+          <li><a href="#memories" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 15l-5-5L5 20"/></svg>
+            Memories
+          </a></li>
+          <li><a href="#gallery" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="14" height="14" rx="2"/><path d="M8 20h10a2 2 0 002-2V8"/></svg>
+            Gallery
+          </a></li>
+          <li><a href="#about" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4m0-4h.01"/></svg>
+            About
+          </a></li>
+          <li><a href="#contact" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            Contact
+          </a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-controls">
+        <button class="theme-toggle" id="themeToggleBtn" aria-label="Toggle Light and Dark Mode" title="Toggle Theme">
+          <span class="icon-sun">☀️</span>
+          <span class="icon-moon">🌙</span>
+        </button>
+        <button class="music-pill" id="headerMusicBtn" aria-pressed="false" aria-label="Toggle Celebration Music">
+          <span>🎵</span>
+          <span class="music-text">Music Off</span>
+          <span class="music-dot"></span>
+        </button>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Open Navigation Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation">
+    <ul class="mobile-nav-list">
+      <li><a href="#home" class="nav-link">🏠 Home</a></li>
+      <li><a href="#countdown" class="nav-link">⏳ Countdown</a></li>
+      <li><a href="#activities" class="nav-link">🎮 Activities</a></li>
+      <li><a href="#wishes" class="nav-link">❤️ Wishes</a></li>
+      <li><a href="#memories" class="nav-link">📸 Memories</a></li>
+      <li><a href="#gallery" class="nav-link">🖼️ Gallery</a></li>
+      <li><a href="#about" class="nav-link">ℹ️ About</a></li>
+      <li><a href="#contact" class="nav-link">✉️ Contact</a></li>
+    </ul>
+  </div>
+
+  <main>
+    <!-- ======================================================================
+         CINEMATIC HERO SECTION
+         ====================================================================== -->
+    <section class="hero-wrapper" id="home">
+      <div class="hero-stage">
+        <img src="assets/hero-skyline.png" alt="" class="hero-bg-img" id="heroBgImg" />
+        <div class="hero-overlay" aria-hidden="true"></div>
+        <canvas id="heroFireworks" aria-label="Interactive fireworks sky — click anywhere to launch fireworks"></canvas>
+        <div class="hero-balloons" id="heroBalloons" aria-hidden="true"></div>
+
+        <div class="container">
+          <div class="hero-grid">
+            <!-- Left Column -->
+            <div class="hero-left">
+              <h1 class="hero-headline">
+                <span class="hl-gold">Welcome 2027 –</span>
+                <span class="hl-silver">A New Beginning!</span>
+              </h1>
+              <svg class="hero-swoosh" viewBox="0 0 360 18" fill="none" aria-hidden="true">
+                <path d="M8 14 Q180 -2 352 13" stroke="url(#swooshGrad)" stroke-width="3" stroke-linecap="round"/>
+                <defs>
+                  <linearGradient id="swooshGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="rgba(255,224,102,0)"/>
+                    <stop offset="50%" stop-color="#ffe066"/>
+                    <stop offset="100%" stop-color="rgba(245,158,11,0)"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <div class="hero-subtitle-wrap">
+                <p class="hero-subtitle">New Dreams, New Hopes, New Adventures.</p>
+                <span class="hero-heart" aria-hidden="true">♡</span>
+              </div>
+
+              <div class="hero-ctas">
+                <button class="btn-pill btn-gold" id="celebrateNowBtn">
+                  <svg class="cta-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c2.5 2 4.5 5.5 4.5 9.5 0 1.4-.3 2.7-.8 3.9l2.3 2.3-3 .9-1.5-1.5h-3l-1.5 1.5-3-.9 2.3-2.3c-.5-1.2-.8-2.5-.8-3.9C7.5 7.5 9.5 4 12 2zm0 6a1.8 1.8 0 100 3.6 1.8 1.8 0 000-3.6zM9 19l3 3 3-3H9z"/></svg>
+                  Celebrate Now ▸
+                </button>
+                <button class="btn-pill btn-purple" id="exploreActivitiesBtn">
+                  <svg class="cta-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 7h-2.2a3 3 0 00-5.8-1.4A3 3 0 006.2 7H4a1 1 0 00-1 1v3h18V8a1 1 0 00-1-1zm-9 0H8.5a1.5 1.5 0 110-3C10 4 11 5.3 11 7zm4.5 0H13c0-1.7 1-3 2.5-3a1.5 1.5 0 110 3zM4 13v7a2 2 0 002 2h5v-9H4zm9 0v9h5a2 2 0 002-2v-7h-7z"/></svg>
+                  Explore Activities ▸
+                </button>
+                <button class="btn-pill btn-cyan" id="createWishHeroBtn">
+                  <svg class="cta-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+                  Create Your Wish ▸
+                </button>
+              </div>
+            </div>
+
+            <!-- Center Column: Pure-Code 3D Golden Ribbon + Faceted Star + Glittering Extruded 2027 -->
+            <div class="hero-center">
+              <div class="hero-emblem" aria-label="Happy New Year 2027">
+                <svg class="hero-code-svg" viewBox="42 0 596 346" role="img" aria-label="Happy New Year 2027">
+                  <defs>
+                    <!-- Faceted 3D Crown Star Gradients -->
+                    <linearGradient id="cStarBright" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#fffef2"/>
+                      <stop offset="100%" stop-color="#ffd94a"/>
+                    </linearGradient>
+                    <linearGradient id="cStarShade" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#f7a800"/>
+                      <stop offset="100%" stop-color="#b45600"/>
+                    </linearGradient>
+
+                    <!-- Golden Curved Ribbon Gradients -->
+                    <linearGradient id="cRibFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#fff7bc"/>
+                      <stop offset="28%" stop-color="#ffd75e"/>
+                      <stop offset="72%" stop-color="#f7a81b"/>
+                      <stop offset="100%" stop-color="#c96e00"/>
+                    </linearGradient>
+                    <linearGradient id="cRibSide" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#b85b00"/>
+                      <stop offset="20%" stop-color="#f9af22"/>
+                      <stop offset="50%" stop-color="#ffea8f"/>
+                      <stop offset="80%" stop-color="#f9af22"/>
+                      <stop offset="100%" stop-color="#b85b00"/>
+                    </linearGradient>
+                    <linearGradient id="cTailL" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#e58808"/>
+                      <stop offset="68%" stop-color="#b45309"/>
+                      <stop offset="100%" stop-color="#612200"/>
+                    </linearGradient>
+                    <linearGradient id="cTailR" x1="1" y1="0" x2="0" y2="0">
+                      <stop offset="0%" stop-color="#e58808"/>
+                      <stop offset="68%" stop-color="#b45309"/>
+                      <stop offset="100%" stop-color="#612200"/>
+                    </linearGradient>
+                    <linearGradient id="cRibSheen" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="rgba(255,255,255,0)"/>
+                      <stop offset="44%" stop-color="rgba(255,255,255,0)"/>
+                      <stop offset="50%" stop-color="rgba(255,255,255,0.72)"/>
+                      <stop offset="56%" stop-color="rgba(255,255,255,0)"/>
+                      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+                      <animateTransform attributeName="gradientTransform" type="translate" from="-1 0" to="1 0" dur="4.2s" repeatCount="indefinite"/>
+                    </linearGradient>
+
+                    <clipPath id="cRibClip">
+                      <path d="M138 66 Q340 12 542 66 L530 126 Q340 76 150 126 Z"/>
+                    </clipPath>
+                    <path id="cRibArc" d="M148 106 Q340 58 532 106" fill="none"/>
+
+                    <!-- Procedural Gold Glitter Sparkle Texture -->
+                    <pattern id="goldGlitter" width="44" height="44" patternUnits="userSpaceOnUse">
+                      <circle cx="6" cy="8" r="1.2" fill="#fffde0" opacity="0.8"/>
+                      <circle cx="19" cy="4" r="0.8" fill="#ffe680" opacity="0.7"/>
+                      <circle cx="34" cy="11" r="1.4" fill="#ffffff" opacity="0.65"/>
+                      <circle cx="12" cy="24" r="1" fill="#fff3b0" opacity="0.75"/>
+                      <circle cx="28" cy="22" r="0.9" fill="#ffd43b" opacity="0.8"/>
+                      <circle cx="40" cy="30" r="1.1" fill="#fffde0" opacity="0.7"/>
+                      <circle cx="8" cy="38" r="1.3" fill="#ffffff" opacity="0.6"/>
+                      <circle cx="23" cy="37" r="0.8" fill="#ffe680" opacity="0.8"/>
+                    </pattern>
+
+                    <!-- 24K Metallic Gold 2027 Face & Bevel Rim -->
+                    <linearGradient id="cGoldFace" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#fffde2"/>
+                      <stop offset="18%" stop-color="#ffe775"/>
+                      <stop offset="48%" stop-color="#ffbb1e"/>
+                      <stop offset="76%" stop-color="#f59500"/>
+                      <stop offset="100%" stop-color="#ffe372"/>
+                    </linearGradient>
+                    <linearGradient id="cGoldRim" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#fffef6"/>
+                      <stop offset="32%" stop-color="#ffe988"/>
+                      <stop offset="68%" stop-color="#ffcf3e"/>
+                      <stop offset="100%" stop-color="#fff9d6"/>
+                    </linearGradient>
+                    <linearGradient id="cGoldSweep" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="rgba(255,255,255,0)"/>
+                      <stop offset="42%" stop-color="rgba(255,255,255,0)"/>
+                      <stop offset="50%" stop-color="rgba(255,255,245,0.88)"/>
+                      <stop offset="58%" stop-color="rgba(255,255,255,0)"/>
+                      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+                      <animateTransform attributeName="gradientTransform" type="translate" from="-1.1 0" to="1.1 0" dur="3.8s" repeatCount="indefinite"/>
+                    </linearGradient>
+
+                    <!-- Blazing Golden Orbit Swoosh Gradients -->
+                    <linearGradient id="cSwooshFront" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="rgba(255,190,60,0)"/>
+                      <stop offset="10%" stop-color="#ffbb2c"/>
+                      <stop offset="42%" stop-color="#fffbe0"/>
+                      <stop offset="76%" stop-color="#ffd54e"/>
+                      <stop offset="94%" stop-color="#ffaa1a"/>
+                      <stop offset="100%" stop-color="rgba(255,170,30,0)"/>
+                    </linearGradient>
+                    <linearGradient id="cSwooshBack" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="rgba(255,190,60,0)"/>
+                      <stop offset="35%" stop-color="rgba(255,215,90,0.45)"/>
+                      <stop offset="80%" stop-color="rgba(255,205,70,0.38)"/>
+                      <stop offset="100%" stop-color="rgba(255,190,60,0)"/>
+                    </linearGradient>
+
+                    <!-- Filters -->
+                    <filter id="cGoldHalo" x="-25%" y="-30%" width="150%" height="165%">
+                      <feGaussianBlur stdDeviation="7.5" result="b1"/>
+                      <feColorMatrix in="b1" type="matrix"
+                        values="1 0 0 0 0.22  0 0.84 0 0 0.08  0 0 0.28 0 0  0 0 0 0.88 0" result="glow"/>
+                      <feMerge>
+                        <feMergeNode in="glow"/>
+                        <feMergeNode in="SourceGraphic"/>
+                      </feMerge>
+                    </filter>
+                    <filter id="cSoftGlow" x="-40%" y="-40%" width="180%" height="180%">
+                      <feGaussianBlur stdDeviation="4" result="blur"/>
+                      <feMerge>
+                        <feMergeNode in="blur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                      </feMerge>
+                    </filter>
+                    <filter id="cFlareGlow" x="-80%" y="-80%" width="260%" height="260%">
+                      <feGaussianBlur stdDeviation="6.5" result="blur"/>
+                      <feMerge>
+                        <feMergeNode in="blur"/>
+                        <feMergeNode in="blur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                      </feMerge>
+                    </filter>
+
+                    <!-- Orbit Swoosh Paths (clean margin beside hero buttons & countdown card) -->
+                    <path id="cSwooshBackPath" d="M64 262 C 38 214, 412 126, 616 174" fill="none"/>
+                    <path id="cSwooshFrontPath" d="M60 264 C 86 312, 298 310, 460 256 C 600 208, 636 184, 616 172" fill="none"/>
+
+                    <!-- Starburst Flare -->
+                    <radialGradient id="cFlareCore" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#ffffff"/>
+                      <stop offset="32%" stop-color="#fff4b0" stop-opacity="0.92"/>
+                      <stop offset="100%" stop-color="#ffaa00" stop-opacity="0"/>
+                    </radialGradient>
+                    <g id="cStarFlare">
+                      <circle r="20" fill="url(#cFlareCore)"/>
+                      <path d="M0 -26 L2.4 -3.2 L26 0 L2.4 3.2 L0 26 L-2.4 3.2 L-26 0 L-2.4 -3.2 Z" fill="#fffef4"/>
+                    </g>
+                  </defs>
+
+                  <!-- 1. BACK ORBIT SWOOSH -->
+                  <use class="emblem-orbit-back" href="#cSwooshBackPath" stroke="url(#cSwooshBack)" stroke-width="2.6" stroke-linecap="round"/>
+
+                  <!-- 2. CURVED GOLDEN RIBBON + ANCHORED FACETED CROWN STAR -->
+                  <g filter="url(#cSoftGlow)" transform="translate(0, -6)">
+                    <!-- Folded outer tails tucked behind banner -->
+                    <path d="M74 112 L148 84 L166 132 L106 148 L112 122 Z" fill="url(#cTailL)" stroke="#7c3600" stroke-width="1"/>
+                    <path d="M606 112 L532 84 L514 132 L574 148 L568 122 Z" fill="url(#cTailR)" stroke="#7c3600" stroke-width="1"/>
+                    <!-- Curled under-fold shadows -->
+                    <path d="M150 126 L166 132 L146 106 Z" fill="#3a1600"/>
+                    <path d="M530 126 L514 132 L534 106 Z" fill="#3a1600"/>
+                    <!-- Main Ribbon Body -->
+                    <path d="M138 66 Q340 12 542 66 L530 126 Q340 76 150 126 Z"
+                          fill="url(#cRibFill)" stroke="#fff6c4" stroke-width="2.6" stroke-linejoin="round"/>
+                    <path d="M138 66 Q340 12 542 66 L530 126 Q340 76 150 126 Z"
+                          fill="url(#cRibSide)" opacity="0.34"/>
+                    <!-- Glossy Sheen Sweep -->
+                    <rect x="130" y="16" width="420" height="120" fill="url(#cRibSheen)" clip-path="url(#cRibClip)" opacity="0.6"/>
+                    <!-- Fine cream inner top highlight -->
+                    <path d="M144 70 Q340 18 536 70" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="1.6"/>
+                    <!-- Rounded Italic Calligraphic "Happy New Year" -->
+                    <text fill="#240d00" font-family="'Lobster Two', 'Kaushan Script', Georgia, serif" font-style="italic" font-weight="700" font-size="35" letter-spacing="1.2">
+                      <textPath href="#cRibArc" startOffset="50%" text-anchor="middle">Happy New Year</textPath>
+                    </text>
+
+                    <!-- Faceted 3D Crown Star (outer g locks position on peak, inner g pulses cleanly!) -->
+                    <g transform="translate(340, 32)">
+                      <g class="hero-crown-star">
+                        <circle r="26" fill="url(#cFlareCore)" opacity="0.62"/>
+                        <polygon points="0,-30 8,-9 0,0" fill="url(#cStarBright)"/>
+                        <polygon points="0,-30 -8,-9 0,0" fill="url(#cStarShade)"/>
+                        <polygon points="29,-9 12,4 0,0" fill="url(#cStarBright)"/>
+                        <polygon points="29,-9 8,-9 0,0" fill="url(#cStarShade)"/>
+                        <polygon points="18,25 0,11 0,0" fill="url(#cStarShade)"/>
+                        <polygon points="18,25 12,4 0,0" fill="url(#cStarBright)"/>
+                        <polygon points="-18,25 -12,4 0,0" fill="url(#cStarShade)"/>
+                        <polygon points="-18,25 0,11 0,0" fill="url(#cStarBright)"/>
+                        <polygon points="-29,-9 -8,-9 0,0" fill="url(#cStarBright)"/>
+                        <polygon points="-29,-9 -12,4 0,0" fill="url(#cStarShade)"/>
+                        <path d="M0 -30 L8 -9 L29 -9 L12 4 L18 25 L0 11 L-18 25 L-12 4 L-29 -9 L-8 -9 Z"
+                              fill="none" stroke="#fffde0" stroke-width="1.6" stroke-linejoin="round"/>
+                      </g>
+                    </g>
+                  </g>
+
+                  <!-- 3. TRUE 3D EXTRUDED, BEVELED & GLITTERING GOLD "2027" (Balanced Spacing) -->
+                  <g filter="url(#cGoldHalo)"
+                     font-family="'Montserrat', 'Outfit', 'Arial Black', sans-serif"
+                     font-weight="900" font-size="172" text-anchor="middle" letter-spacing="8">
+                    <!-- Deep mahogany diagonal 3D extrusion stack (back to front) -->
+                    <text x="353" y="294" fill="#2c0800" stroke="#2c0800" stroke-width="12" stroke-linejoin="round" paint-order="stroke fill" opacity="0.65">2027</text>
+                    <text x="351" y="291" fill="#461200" stroke="#461200" stroke-width="11" stroke-linejoin="round" paint-order="stroke fill">2027</text>
+                    <text x="349" y="288" fill="#601b00" stroke="#601b00" stroke-width="10" stroke-linejoin="round" paint-order="stroke fill">2027</text>
+                    <text x="347" y="285" fill="#7c2700" stroke="#7c2700" stroke-width="10" stroke-linejoin="round" paint-order="stroke fill">2027</text>
+                    <text x="345" y="282" fill="#9c3800" stroke="#9c3800" stroke-width="9" stroke-linejoin="round" paint-order="stroke fill">2027</text>
+                    <text x="343" y="279" fill="#bd4e00" stroke="#bd4e00" stroke-width="9" stroke-linejoin="round" paint-order="stroke fill">2027</text>
+                    <text x="341" y="276" fill="#dc6d00" stroke="#dc6d00" stroke-width="9" stroke-linejoin="round" paint-order="stroke fill">2027</text>
+                    <text x="339" y="273" fill="#ee8d00" stroke="#ee8d00" stroke-width="9" stroke-linejoin="round" paint-order="stroke fill">2027</text>
+
+                    <!-- Bright cream-gold outer bevel rim + molten 24K gold face (clean, zero inner contour lines!) -->
+                    <text x="337" y="270" fill="url(#cGoldFace)" stroke="url(#cGoldRim)" stroke-width="9.5" stroke-linejoin="round" paint-order="stroke fill">2027</text>
+                    <!-- Sparkle gold glitter dust overlay -->
+                    <text x="337" y="270" fill="url(#goldGlitter)" opacity="0.48">2027</text>
+                    <!-- Animated metallic light sheen sweep -->
+                    <text x="337" y="270" fill="url(#cGoldSweep)" opacity="0.72">2027</text>
+                  </g>
+
+                  <!-- 4. BLAZING FRONT SWOOSH + TRAVELING COMET -->
+                  <g filter="url(#cFlareGlow)">
+                    <use href="#cSwooshFrontPath" stroke="url(#cSwooshFront)" stroke-width="7" stroke-linecap="round" opacity="0.72"/>
+                    <use href="#cSwooshFrontPath" stroke="#fffef0" stroke-width="2.6" stroke-linecap="round"/>
+                  </g>
+                  <g filter="url(#cFlareGlow)">
+                    <circle r="6" fill="#ffffff">
+                      <animateMotion dur="3.4s" repeatCount="indefinite" rotate="auto">
+                        <mpath href="#cSwooshFrontPath"/>
+                      </animateMotion>
+                    </circle>
+                    <circle r="13.5" fill="rgba(255,224,102,0.48)">
+                      <animateMotion dur="3.4s" repeatCount="indefinite" rotate="auto">
+                        <mpath href="#cSwooshFrontPath"/>
+                      </animateMotion>
+                    </circle>
+                  </g>
+
+                  <!-- 5. LOCKED STARBURST LENS FLARES (outer g locks position, inner g twinkles!) -->
+                  <g transform="translate(332, 294) scale(1.42)"><g class="emblem-flare"><use href="#cStarFlare"/></g></g>
+                  <g transform="translate(390, 148) scale(0.76)"><g class="emblem-flare f2"><use href="#cStarFlare"/></g></g>
+                  <g transform="translate(106, 152) scale(0.62)"><g class="emblem-flare f3"><use href="#cStarFlare"/></g></g>
+                  <g transform="translate(572, 168) scale(0.68)"><g class="emblem-flare f4"><use href="#cStarFlare"/></g></g>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Right Column: Glassmorphic Countdown Card -->
+            <div class="hero-countdown-card" aria-live="polite">
+              <div class="cd-header">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M6 2h12v4l-4 5 4 5v4H6v-4l4-5-4-5V2zm2 2v1.3l4 5 4-5V4H8zm8 16v-1.3l-4-5-4 5V20h8z"/>
+                </svg>
+                <span>Countdown to 2027</span>
+              </div>
+              <div class="cd-boxes">
+                <div class="cd-box">
+                  <span class="cd-num" id="hDays">00</span>
+                  <span class="cd-label">Days</span>
+                </div>
+                <div class="cd-box">
+                  <span class="cd-num" id="hHours">00</span>
+                  <span class="cd-label">Hours</span>
+                </div>
+                <div class="cd-box">
+                  <span class="cd-num" id="hMins">00</span>
+                  <span class="cd-label">Minutes</span>
+                </div>
+                <div class="cd-box">
+                  <span class="cd-num" id="hSecs">00</span>
+                  <span class="cd-label">Seconds</span>
+                </div>
+              </div>
+              <div class="cd-tagline">✦ Let's Welcome 2027 Together! ✦</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         INTERACTIVE CELEBRATION ACTIVITIES (6 Primary Cards + 4 Extra = All 10!)
+         ====================================================================== -->
+    <section class="activities-section" id="activities">
+      <div class="container">
+        <div class="section-heading">
+          <h2><span class="section-star">★</span> Interactive Celebration Activities <span class="section-star">★</span></h2>
+        </div>
+
+        <!-- Row 1: Matches the Exact 6 Neon Cards from Reference Image -->
+        <div class="activity-grid-primary">
+          <!-- 1. Fireworks Show -->
+          <article class="activity-card ac-purple reveal zoom" tabindex="0" role="button" data-activity="fireworks" aria-label="Open Fireworks Show">
+            <span class="card-badge">🚀</span>
+            <span class="card-num-tag">01</span>
+            <div class="card-art">
+              <svg viewBox="0 0 120 120" fill="none">
+                <circle cx="42" cy="48" r="24" stroke="#f472b6" stroke-width="2" stroke-dasharray="3 5"/>
+                <circle cx="42" cy="48" r="14" stroke="#ffe066" stroke-width="2.5" stroke-dasharray="2 4"/>
+                <circle cx="42" cy="48" r="4" fill="#fff"/>
+                <circle cx="78" cy="60" r="28" stroke="#c084fc" stroke-width="2.2" stroke-dasharray="3 6"/>
+                <circle cx="78" cy="60" r="16" stroke="#f472b6" stroke-width="2" stroke-dasharray="2 4"/>
+                <circle cx="78" cy="60" r="4.5" fill="#ffe066"/>
+                <path d="M78 24v12M78 84v12M42 60h12M102 60h12" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Fireworks Show</h3>
+            <p>Launch your own fireworks!</p>
+            <span class="btn-pill btn-purple btn-sm">Try Now ▸</span>
+          </article>
+
+          <!-- 2. Create Wishes -->
+          <article class="activity-card ac-pink reveal zoom" tabindex="0" role="button" data-activity="wishes" aria-label="Open Create Wishes">
+            <span class="card-badge">💗</span>
+            <span class="card-num-tag">02</span>
+            <div class="card-art">
+              <svg viewBox="0 0 120 120" fill="none">
+                <rect x="20" y="46" width="80" height="54" rx="8" fill="#ec4899" stroke="#fbcfe8" stroke-width="2"/>
+                <path d="M24 48 L60 76 L96 48" stroke="#fce7f3" stroke-width="2"/>
+                <g transform="rotate(-5 60 44)">
+                  <rect x="30" y="18" width="60" height="50" rx="6" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+                  <text x="60" y="40" text-anchor="middle" fill="#b45309" font-family="Kaushan Script, Georgia, serif" font-size="13">Happy</text>
+                  <text x="60" y="56" text-anchor="middle" fill="#b45309" font-family="Kaushan Script, Georgia, serif" font-size="13">New Year</text>
+                </g>
+                <path d="M20 96 L60 66 L100 96" fill="rgba(190,24,93,0.85)"/>
+              </svg>
+            </div>
+            <h3>Create Wishes</h3>
+            <p>Make a beautiful New Year card!</p>
+            <span class="btn-pill btn-pink btn-sm">Create Now ▸</span>
+          </article>
+
+          <!-- 3. Lucky Wheel -->
+          <article class="activity-card ac-gold reveal zoom" tabindex="0" role="button" data-activity="wheel" aria-label="Open Lucky Wheel">
+            <span class="card-badge">🏆</span>
+            <span class="card-num-tag">03</span>
+            <div class="card-art">
+              <svg viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="46" fill="#1e1b4b" stroke="#ffe066" stroke-width="5"/>
+                <path d="M60 60 L60 16 A44 44 0 0 1 104 60 Z" fill="#f59e0b"/>
+                <path d="M60 60 L104 60 A44 44 0 0 1 60 104 Z" fill="#3b82f6"/>
+                <path d="M60 60 L60 104 A44 44 0 0 1 16 60 Z" fill="#ec4899"/>
+                <path d="M60 60 L16 60 A44 44 0 0 1 60 16 Z" fill="#8b5cf6"/>
+                <path d="M60 60 L60 16 A44 44 0 0 1 91 29 Z" fill="#ef4444"/>
+                <path d="M60 60 L104 60 A44 44 0 0 1 91 91 Z" fill="#10b981"/>
+                <path d="M60 60 L60 104 A44 44 0 0 1 29 91 Z" fill="#06b6d4"/>
+                <path d="M60 60 L16 60 A44 44 0 0 1 29 29 Z" fill="#eab308"/>
+                <circle cx="60" cy="60" r="14" fill="#ffe066" stroke="#fff" stroke-width="2"/>
+                <text x="60" y="65" text-anchor="middle" font-size="13">👑</text>
+              </svg>
+            </div>
+            <h3>Lucky Wheel</h3>
+            <p>Spin &amp; Win amazing surprises!</p>
+            <span class="btn-pill btn-gold btn-sm">Spin Now ▸</span>
+          </article>
+
+          <!-- 4. Resolution Maker -->
+          <article class="activity-card ac-emerald reveal zoom" tabindex="0" role="button" data-activity="resolutions" aria-label="Open Resolution Maker">
+            <span class="card-badge">✔️</span>
+            <span class="card-num-tag">04</span>
+            <div class="card-art">
+              <svg viewBox="0 0 120 120" fill="none">
+                <g transform="rotate(-7 60 62)">
+                  <rect x="30" y="22" width="60" height="78" rx="10" fill="#06b6d4" stroke="#6ee7b7" stroke-width="2.5"/>
+                  <rect x="38" y="32" width="44" height="58" rx="5" fill="#ecfeff"/>
+                  <rect x="46" y="14" width="28" height="14" rx="4" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/>
+                  <path d="M44 46l4 4 7-8" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+                  <rect x="60" y="45" width="17" height="4" rx="2" fill="#0e7490"/>
+                  <path d="M44 62l4 4 7-8" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+                  <rect x="60" y="61" width="17" height="4" rx="2" fill="#0e7490"/>
+                  <path d="M44 78l4 4 7-8" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+                  <rect x="60" y="77" width="14" height="4" rx="2" fill="#0e7490"/>
+                </g>
+              </svg>
+            </div>
+            <h3>Resolution Maker</h3>
+            <p>Set your 2027 goals!</p>
+            <span class="btn-pill btn-emerald btn-sm">Open Goals ▸</span>
+          </article>
+
+          <!-- 5. Memory Wall -->
+          <article class="activity-card ac-cyan reveal zoom" tabindex="0" role="button" data-activity="memories" aria-label="Open Memory Wall">
+            <span class="card-badge">📷</span>
+            <span class="card-num-tag">05</span>
+            <div class="card-art">
+              <svg viewBox="0 0 120 120">
+                <g transform="rotate(-14 44 64)">
+                  <rect x="18" y="34" width="46" height="52" rx="4" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.5"/>
+                  <rect x="23" y="39" width="36" height="34" rx="2" fill="#1e3a8a"/>
+                  <circle cx="48" cy="49" r="5" fill="#fde68a"/>
+                  <path d="M23 73 L36 55 L46 66 L59 53 L59 73 Z" fill="#38bdf8"/>
+                </g>
+                <g transform="rotate(11 76 62)">
+                  <rect x="52" y="30" width="46" height="52" rx="4" fill="#f8fafc" stroke="#bae6fd" stroke-width="1.5"/>
+                  <rect x="57" y="35" width="36" height="34" rx="2" fill="#312e81"/>
+                  <circle cx="67" cy="46" r="5" fill="#f472b6"/>
+                  <path d="M57 69 L72 52 L84 62 L93 52 L93 69 Z" fill="#818cf8"/>
+                </g>
+                <rect x="37" y="36" width="46" height="52" rx="4" fill="#ffffff" stroke="#38bdf8" stroke-width="2"/>
+                <rect x="42" y="41" width="36" height="34" rx="2" fill="#0f172a"/>
+                <circle cx="60" cy="52" r="7" fill="#fbbf24"/>
+                <path d="M42 75 L54 60 L64 68 L78 55 L78 75 Z" fill="#0284c7"/>
+              </svg>
+            </div>
+            <h3>Memory Wall</h3>
+            <p>Share your memories!</p>
+            <span class="btn-pill btn-cyan btn-sm">Upload ▸</span>
+          </article>
+
+          <!-- 6. Celebration Quiz -->
+          <article class="activity-card ac-violet reveal zoom" tabindex="0" role="button" data-activity="quiz" aria-label="Open Celebration Quiz">
+            <span class="card-badge">❓</span>
+            <span class="card-num-tag">06</span>
+            <div class="card-art">
+              <svg viewBox="0 0 120 120">
+                <defs>
+                  <linearGradient id="cupGold" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fff3b0"/>
+                    <stop offset="50%" stop-color="#f59e0b"/>
+                    <stop offset="100%" stop-color="#b45309"/>
+                  </linearGradient>
+                </defs>
+                <path d="M36 28 H84 V52 C84 70 72 80 60 80 C48 80 36 70 36 52 Z" fill="url(#cupGold)" stroke="#fff7c2" stroke-width="2"/>
+                <path d="M36 36 C20 36 20 58 36 58" fill="none" stroke="#ffd43b" stroke-width="6" stroke-linecap="round"/>
+                <path d="M84 36 C100 36 100 58 84 58" fill="none" stroke="#ffd43b" stroke-width="6" stroke-linecap="round"/>
+                <rect x="53" y="79" width="14" height="14" fill="#d97706"/>
+                <rect x="38" y="92" width="44" height="10" rx="4" fill="url(#cupGold)" stroke="#fff3b0" stroke-width="1.5"/>
+                <path d="M60 40 l3 7 7 1-5 5 1 7-6-3.5L54 60l1-7-5-5 7-1z" fill="#fff9c4"/>
+              </svg>
+            </div>
+            <h3>Celebration Quiz</h3>
+            <p>Test your knowledge!</p>
+            <span class="btn-pill btn-purple btn-sm">Play Now ▸</span>
+          </article>
+        </div>
+
+        <!-- Row 2: Activities 7–10 (All Requested Interactive Studios!) -->
+        <div class="activity-grid-secondary">
+          <!-- 7. Greeting Generator -->
+          <article class="activity-card ac-rose reveal" tabindex="0" role="button" data-activity="greetings" aria-label="Open Greeting Generator">
+            <span class="card-badge">🎨</span>
+            <span class="card-num-tag">07</span>
+            <div class="card-art">
+              <svg viewBox="0 0 120 120" fill="none">
+                <rect x="18" y="26" width="66" height="50" rx="8" fill="#831843" stroke="#fda4af" stroke-width="2"/>
+                <rect x="36" y="42" width="66" height="50" rx="8" fill="#1e1b4b" stroke="#ffe066" stroke-width="2.5"/>
+                <text x="69" y="70" text-anchor="middle" fill="#ffe066" font-family="Kaushan Script, Georgia, serif" font-size="14">2027</text>
+                <circle cx="88" cy="54" r="4" fill="#fb7185"/>
+                <circle cx="48" cy="54" r="3" fill="#38bdf8"/>
+              </svg>
+            </div>
+            <h3>Greeting Generator</h3>
+            <p>6 premium templates, fonts &amp; PNG download!</p>
+            <span class="btn-pill btn-rose btn-sm">Design Card ▸</span>
+          </article>
+
+          <!-- 8. Music & Celebration -->
+          <article class="activity-card ac-teal reveal" tabindex="0" role="button" data-activity="music" aria-label="Open Music Player">
+            <span class="card-badge">🎵</span>
+            <span class="card-num-tag">08</span>
+            <div class="card-art">
+              <svg viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="40" fill="#0f172a" stroke="#2dd4bf" stroke-width="4"/>
+                <circle cx="60" cy="60" r="28" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+                <circle cx="60" cy="60" r="14" fill="#ffe066"/>
+                <circle cx="60" cy="60" r="4" fill="#0f172a"/>
+                <path d="M84 32v28a7 7 0 11-4-6.3V39l16-4v20a7 7 0 11-4-6.3V39" fill="#5eead4"/>
+              </svg>
+            </div>
+            <h3>Music &amp; Celebration</h3>
+            <p>3 festive tracks, volume &amp; SFX controls!</p>
+            <span class="btn-pill btn-cyan btn-sm">Play Music ▸</span>
+          </article>
+
+          <!-- 9. New Year Photo Booth -->
+          <article class="activity-card ac-orange reveal" tabindex="0" role="button" data-activity="photobooth" aria-label="Open Photo Booth">
+            <span class="card-badge">✨</span>
+            <span class="card-num-tag">09</span>
+            <div class="card-art">
+              <svg viewBox="0 0 120 120" fill="none">
+                <rect x="20" y="34" width="80" height="58" rx="12" fill="#7c2d12" stroke="#fdba74" stroke-width="3"/>
+                <circle cx="60" cy="63" r="18" fill="#0f172a" stroke="#ffe066" stroke-width="4"/>
+                <circle cx="60" cy="63" r="9" fill="#38bdf8"/>
+                <rect x="44" y="24" width="32" height="12" rx="4" fill="#fb923c"/>
+                <circle cx="88" cy="46" r="4" fill="#fef08a"/>
+              </svg>
+            </div>
+            <h3>New Year Photo Booth</h3>
+            <p>Frames, stickers, FX &amp; instant download!</p>
+            <span class="btn-pill btn-orange btn-sm">Snap Now ▸</span>
+          </article>
+
+          <!-- 10. Global Celebration Wall -->
+          <article class="activity-card ac-blue reveal" tabindex="0" role="button" data-activity="global" aria-label="Open Global Celebration Wall">
+            <span class="card-badge">🌍</span>
+            <span class="card-num-tag">10</span>
+            <div class="card-art">
+              <svg viewBox="0 0 120 120" fill="none">
+                <circle cx="60" cy="60" r="38" fill="#1e3a8a" stroke="#60a5fa" stroke-width="3"/>
+                <ellipse cx="60" cy="60" rx="18" ry="38" stroke="#93c5fd" stroke-width="2"/>
+                <line x1="22" y1="60" x2="98" y2="60" stroke="#93c5fd" stroke-width="2"/>
+                <path d="M29 40 Q60 48 91 40 M29 80 Q60 72 91 80" stroke="#93c5fd" stroke-width="1.6"/>
+                <circle cx="48" cy="44" r="4" fill="#ffe066"/>
+                <circle cx="75" cy="54" r="4" fill="#f472b6"/>
+                <circle cx="62" cy="76" r="4" fill="#34d399"/>
+              </svg>
+            </div>
+            <h3>Global Celebration Wall</h3>
+            <p>Animated world map &amp; worldwide wishes!</p>
+            <span class="btn-pill btn-cyan btn-sm">Explore Map ▸</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SIGNATURE HIGHLIGHT ROW (Quote | Surprise Box | Global Wall | Thank You)
+         ====================================================================== -->
+    <section class="highlight-row-section">
+      <div class="container">
+        <div class="highlight-grid">
+          <!-- Inspirational Quote Card -->
+          <article class="hl-card hl-quote reveal left">
+            <img src="assets/quote-summit.png" alt="" class="hl-quote-bg" />
+            <div class="hl-quote-content">
+              <div class="hl-label">⭐ Inspirational Quote</div>
+              <p class="hl-quote-text" id="quoteText">“A new year is not just a date, but a new chapter of life.”</p>
+              <div class="hl-quote-author" id="quoteAuthor">— Unknown</div>
+              <div class="quote-dots" id="quoteDots" aria-label="Choose Quote"></div>
+            </div>
+          </article>
+
+          <!-- Special Surprise Box Card -->
+          <article class="hl-card hl-surprise reveal zoom">
+            <div class="surprise-img-wrap" id="surpriseImgTrigger" role="button" tabindex="0" aria-label="Click to open mystery gift box">
+              <img src="assets/surprise-box.png" alt="Glowing purple and gold New Year mystery gift box" class="surprise-img" />
+            </div>
+            <div class="surprise-copy">
+              <h3>Special Surprise Box</h3>
+              <p>Click to discover a New Year surprise!</p>
+              <button class="btn-pill btn-gold btn-sm" id="openSurpriseBtn">Open Box 🎁</button>
+            </div>
+          </article>
+
+          <!-- Global Celebration Wall Quick Card -->
+          <article class="hl-card hl-global reveal zoom">
+            <h3>🌐 Global Celebration Wall</h3>
+            <p>Wishes from around the world!</p>
+            <div class="flag-row" aria-label="Featured countries">
+              <button class="flag-medallion" data-activity="global" title="United States" data-flag-code="US"></button>
+              <button class="flag-medallion" data-activity="global" title="United Kingdom" data-flag-code="GB"></button>
+              <button class="flag-medallion" data-activity="global" title="India" data-flag-code="IN"></button>
+              <button class="flag-medallion" data-activity="global" title="Canada" data-flag-code="CA"></button>
+              <button class="flag-medallion" data-activity="global" title="Australia" data-flag-code="AU"></button>
+            </div>
+            <button class="btn-pill btn-cyan btn-sm" data-activity="global">Add Your Wish ▸</button>
+          </article>
+
+          <!-- Thank You Feature Block -->
+          <article class="hl-card hl-thanks reveal right">
+            <h3 class="hl-thanks-title">Thank You! ♡</h3>
+            <p>for Being Part of Our Journey. Let's Make 2027 Unforgettable!</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         DEDICATED COUNTDOWN EXPERIENCE (#countdown)
+         ====================================================================== -->
+    <section class="section-block" id="countdown">
+      <div class="container">
+        <div class="section-heading reveal">
+          <h2><span class="section-star">⏳</span> Live Countdown to 2027 <span class="section-star">⏳</span></h2>
+        </div>
+        <p class="section-lead reveal">Every second brings us closer to midnight. Watch global cities ring in 2027 or preview the grand midnight celebration anytime!</p>
+
+        <div class="countdown-hub-grid">
+          <div class="glass-panel big-cd-stage reveal left">
+            <div class="big-cd-boxes">
+              <div class="big-cd-box"><span class="big-cd-num" id="bDays">00</span><span class="big-cd-label">Days</span></div>
+              <div class="big-cd-box"><span class="big-cd-num" id="bHours">00</span><span class="big-cd-label">Hours</span></div>
+              <div class="big-cd-box"><span class="big-cd-num" id="bMins">00</span><span class="big-cd-label">Minutes</span></div>
+              <div class="big-cd-box"><span class="big-cd-num" id="bSecs">00</span><span class="big-cd-label">Seconds</span></div>
+            </div>
+
+            <div class="year-progress-wrap">
+              <div class="year-progress-meta">
+                <span>2026 → 2027 Journey Progress</span>
+                <span id="yearProgressPct">99%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="yearProgressFill" style="width:99%"></div>
+              </div>
+            </div>
+
+            <div class="cd-actions-row">
+              <button class="btn-pill btn-gold" id="launchFinaleBtn">🎆 Preview Midnight Celebration</button>
+              <button class="btn-pill btn-purple btn-sm" id="cdSfxToggle">🔊 Sound FX: ON</button>
+              <button class="btn-pill btn-cyan btn-sm" data-activity="fireworks">Launch Fireworks ▸</button>
+            </div>
+          </div>
+
+          <div class="glass-panel reveal right">
+            <h3 style="font-family:var(--font-ui);font-size:1.15rem;margin-bottom:4px">🌍 World Midnight Tracker</h3>
+            <p style="font-size:0.84rem;color:var(--text-secondary)">Live local clocks across iconic celebration hubs:</p>
+            <div class="tz-list" id="worldTzList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         GLOBAL WISHES & WORLD MAP SECTION (#wishes)
+         ====================================================================== -->
+    <section class="section-block" id="wishes">
+      <div class="container">
+        <div class="section-heading reveal">
+          <h2><span class="section-star">❤️</span> Wishes &amp; Global Celebration Wall <span class="section-star">❤️</span></h2>
+        </div>
+        <p class="section-lead reveal">Tap any glowing pin on the world map to read New Year greetings, add your own wish, or launch the full Greeting Card Studio.</p>
+        <div class="glass-panel reveal">
+          <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:18px">
+            <button class="btn-pill btn-pink btn-sm" data-activity="wishes">💌 Create Personal Wish Card</button>
+            <button class="btn-pill btn-rose btn-sm" data-activity="greetings">🎨 Open Greeting Generator</button>
+          </div>
+          <div id="embeddedGlobalWall"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         MEMORIES & 2027 GOALS HUB (#memories)
+         ====================================================================== -->
+    <section class="section-block" id="memories">
+      <div class="container">
+        <div class="section-heading reveal">
+          <h2><span class="section-star">📸</span> Memory Wall &amp; 2027 Goals <span class="section-star">📸</span></h2>
+        </div>
+        <p class="section-lead reveal">Preserve your favorite snapshots from 2026 and map out inspiring resolutions to make 2027 your proudest year yet.</p>
+
+        <div class="hub-grid">
+          <div class="glass-panel reveal left">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap">
+              <h3 style="font-family:var(--font-ui);font-size:1.25rem">🖼️ Personal Memory Wall</h3>
+              <button class="btn-pill btn-cyan btn-sm" data-activity="photobooth">Photo Booth ▸</button>
+            </div>
+            <div id="embeddedMemories"></div>
+          </div>
+
+          <div class="glass-panel reveal right">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap">
+              <h3 style="font-family:var(--font-ui);font-size:1.25rem">🚀 2027 Goals &amp; Dreams</h3>
+              <button class="btn-pill btn-emerald btn-sm" data-activity="resolutions">Full Studio ▸</button>
+            </div>
+            <div id="embeddedResolutions"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ANIMATED 2026 -> 2027 TIMELINE
+         ====================================================================== -->
+    <section class="section-block" id="timeline">
+      <div class="container">
+        <div class="section-heading reveal">
+          <h2><span class="section-star">✦</span> The Journey: 2026 → 2027 <span class="section-star">✦</span></h2>
+        </div>
+        <p class="section-lead reveal">Reflect on how far we have come and celebrate the exciting chapters waiting just beyond midnight.</p>
+        <div class="timeline-track" id="timelineTrack"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CELEBRATION GALLERY (#gallery)
+         ====================================================================== -->
+    <section class="section-block" id="gallery">
+      <div class="container">
+        <div class="section-heading reveal">
+          <h2><span class="section-star">🖼️</span> Celebration Gallery <span class="section-star">🖼️</span></h2>
+        </div>
+        <p class="section-lead reveal">Curated festive artwork capturing fireworks, glowing lanterns, champagne sparkle, and starry winter horizons.</p>
+
+        <div class="filter-pills" id="galleryFilters">
+          <button class="filter-pill active" data-gcat="all">All Moments</button>
+          <button class="filter-pill" data-gcat="fireworks">Fireworks</button>
+          <button class="filter-pill" data-gcat="celebration">Celebration</button>
+          <button class="filter-pill" data-gcat="atmosphere">Atmosphere</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ABOUT (#about)
+         ====================================================================== -->
+    <section class="section-block" id="about">
+      <div class="container">
+        <div class="section-heading reveal">
+          <h2><span class="section-star">ℹ️</span> About Celebration 2027 <span class="section-star">ℹ️</span></h2>
+        </div>
+        <div class="glass-panel reveal" style="text-align:center;max-width:980px;margin:0 auto">
+          <p style="font-size:1.05rem;color:var(--text-secondary);max-width:740px;margin:0 auto">
+            Crafted as an immersive digital celebration world, <strong style="color:var(--gold-300)">Happy New Year 2027</strong> blends cinematic visuals, interactive Canvas fireworks, synthesized festive music, creative card design, goal planning, games, and global wishes into one joyful experience.
+          </p>
+          <div class="about-stats">
+            <div class="stat-tile"><div class="stat-num">10</div><small style="color:var(--text-secondary)">Interactive Activities</small></div>
+            <div class="stat-tile"><div class="stat-num">365</div><small style="color:var(--text-secondary)">New Days in 2027</small></div>
+            <div class="stat-tile"><div class="stat-num">6+</div><small style="color:var(--text-secondary)">Card Templates</small></div>
+            <div class="stat-tile"><div class="stat-num">100%</div><small style="color:var(--text-secondary)">Private &amp; Local-First</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CONTACT (#contact)
+         ====================================================================== -->
+    <section class="section-block" id="contact">
+      <div class="container">
+        <div class="section-heading reveal">
+          <h2><span class="section-star">✉️</span> Send a Message <span class="section-star">✉️</span></h2>
+        </div>
+        <div class="contact-grid">
+          <div class="glass-panel reveal left" style="display:flex;flex-direction:column;justify-content:center;gap:14px">
+            <h3 style="font-family:var(--font-script);font-size:2rem;color:var(--gold-300)">Let's Make 2027 Unforgettable!</h3>
+            <p style="color:var(--text-secondary)">Have feedback, a celebration story, or a wish you'd love to share? Drop a note and celebrate the start of an amazing new year with us.</p>
+            <div style="display:grid;gap:8px;font-size:0.92rem;color:var(--text-secondary)">
+              <div>📍 Global Digital Celebration Hub</div>
+              <div>🎉 Theme: Deep Midnight • Royal Gold • Neon Violet</div>
+              <div>🎵 Built with pure HTML5, CSS3, Canvas &amp; Web Audio</div>
+            </div>
+          </div>
+
+          <form class="glass-panel reveal right" id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="cName">Your Name *</label>
+              <input class="form-control" id="cName" name="name" required placeholder="Enter your name" />
+            </div>
+            <div class="form-group">
+              <label for="cEmail">Email Address *</label>
+              <input class="form-control" id="cEmail" name="email" type="email" required placeholder="you@example.com" />
+            </div>
+            <div class="form-group">
+              <label for="cMsg">Message *</label>
+              <textarea class="form-control" id="cMsg" name="message" rows="4" required placeholder="Share your thoughts or 2027 wishes..."></textarea>
+            </div>
+            <div class="form-error" id="contactFormErr" aria-live="polite"></div>
+            <button type="submit" class="btn-pill btn-gold" style="margin-top:6px">Send Celebration Message 🚀</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER (Exact Visual Match to Reference Image)
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-left">
+          <a href="#home" class="brand-logo"><span class="brand-year" style="font-size:1.65rem">2027</span></a>
+          <span class="footer-copy">© 2027 Happy New Year • <a href="https://github.com/rTechCoding" target="_blank" rel="noopener noreferrer" class="footer-credit-link">rTechCoding</a> Designed &amp; Developed with ❤️ by Rahat Ansari</span>
+        </div>
+
+        <div class="footer-motto">Dream &nbsp;•&nbsp; Celebrate &nbsp;•&nbsp; Achieve</div>
+
+        <div class="footer-right">
+          <div class="social-row" aria-label="Social Links">
+            <a href="https://github.com/rTechCoding" target="_blank" rel="noopener noreferrer" class="social-btn soc-gh" aria-label="GitHub - rTechCoding" title="GitHub — rTechCoding"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg></a>
+            <a href="#contact" class="social-btn soc-yt" aria-label="YouTube">▶</a>
+            <a href="#contact" class="social-btn soc-fb" aria-label="Facebook">f</a>
+            <a href="#contact" class="social-btn soc-tw" aria-label="Twitter">𝕏</a>
+            <a href="#contact" class="social-btn soc-ig" aria-label="Instagram">◎</a>
+            <a href="#contact" class="social-btn soc-in" aria-label="LinkedIn">in</a>
+          </div>
+          <button class="back-top-btn" id="backToTopBtn">Back to Top ↑</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       INTERACTIVE ACTIVITY STUDIO MODAL (All 10 Activities Launch Here)
+       ====================================================================== -->
+  <div class="modal-overlay" id="activityModal" role="dialog" aria-modal="true" aria-labelledby="activityModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span id="activityModalIcon" style="font-size:1.6rem">🎆</span>
+          <h2 id="activityModalTitle">Activity</h2>
+        </div>
+        <button type="button" class="modal-close" id="activityModalClose" aria-label="Close activity"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="modal-body" id="activityModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Surprise Box Reveal Modal -->
+  <div class="modal-overlay" id="surpriseModal" role="dialog" aria-modal="true" aria-label="Special Surprise Revealed">
+    <div class="modal-dialog" style="max-width:560px">
+      <div class="modal-header">
+        <div class="modal-title-group"><span>🎁</span><h2>Your New Year Surprise!</h2></div>
+        <button type="button" class="modal-close" id="surpriseModalClose" aria-label="Close surprise"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="modal-body" id="surpriseRevealContent"></div>
+    </div>
+  </div>
+
+  <!-- Gallery & Memory Lightbox Modal -->
+  <div class="modal-overlay" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="modal-dialog" style="max-width:860px">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 id="lightboxTitle">Preview</h2>
+          <small id="lightboxMeta" style="color:var(--gold-300)"></small>
+        </div>
+        <button type="button" class="modal-close" id="lightboxClose" aria-label="Close preview"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="modal-body" style="text-align:center">
+        <img id="lightboxImg" class="lightbox-img" src="" alt="" />
+        <div style="margin-top:16px">
+          <button type="button" class="btn-pill btn-gold btn-sm" id="lightboxDownloadBtn">⬇ Download Image</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Midnight Zero Celebration Overlay -->
+  <div class="midnight-overlay" id="midnightOverlay" role="dialog" aria-modal="true" aria-label="Happy New Year 2027 Celebration">
+    <canvas id="midnightCanvas"></canvas>
+    <div class="midnight-content">
+      <h2>Happy New Year 2027!</h2>
+      <p>✨ Wishing you 365 days of bright dreams, joyful adventures, love &amp; triumph! ✨</p>
+      <button class="btn-pill btn-gold" id="closeMidnightBtn">Continue Celebrating 🎉</button>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/flags.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/fireworks.js"></script>
+  <script src="js/activities.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

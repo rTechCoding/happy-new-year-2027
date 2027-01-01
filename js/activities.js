@@ -1,6 +1,6 @@
 /* ==========================================================================
    ALL 10 INTERACTIVE CELEBRATION ACTIVITIES + SURPRISE BOX + LOCAL STORAGE
-   Safe HTML escaping for every user-supplied value.
+   Safe HTML Escaping for every user-supplied Value.
    ========================================================================== */
 
 const HNY_STORAGE = {
